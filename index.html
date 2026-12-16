@@ -44,9 +44,9 @@
     }
 
     .app-shell {
-      max-width: 1020px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 16px 14px 54px;
+      padding: 16px 14px 48px;
     }
 
     .topbar {
@@ -62,7 +62,7 @@
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
     }
 
-    .brand-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-group { display: flex; align-items: center; gap: 10px; }
     .brand-title { font-size: 1.3rem; font-weight: 800; color: var(--gold); }
     .brand-edition {
       font-size: 0.72rem;
@@ -123,12 +123,6 @@
       border-color: rgba(34, 197, 94, 0.35);
     }
 
-    .pill.is-gold {
-      background: var(--gold-soft);
-      color: var(--gold);
-      border-color: var(--border-gold);
-    }
-
     .tabs-bar {
       display: flex;
       gap: 8px;
@@ -174,7 +168,6 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
       gap: 10px;
       margin-bottom: 12px;
     }
@@ -215,7 +208,7 @@
     .macros-grid, .grid-2, .kpi-4 { display: grid; gap: 12px; margin-top: 14px; }
     .macros-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
     .grid-2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 0; }
-    .kpi-4 { grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); }
+    .kpi-4 { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
 
     .macro-tile, .kpi-card {
       background: var(--bg-card-2);
@@ -243,7 +236,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .chip:hover, .chip.is-selected { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
+    .chip:hover { border-color: var(--gold); color: var(--gold); }
 
     .actions-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 
@@ -303,28 +296,6 @@
     .form-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 0.86rem; color: var(--text-muted); }
     .col-span-2 { grid-column: span 2; }
 
-    .plans-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 10px;
-    }
-
-    .plan-card {
-      background: var(--bg-card-2);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .plan-card.is-active-plan {
-      border-color: var(--gold);
-      background: linear-gradient(180deg, rgba(234, 179, 8, 0.1) 0%, var(--bg-card-2) 100%);
-    }
-
     .scanner-viewport { margin: 12px 0; border-radius: 12px; overflow: hidden; background: var(--bg-main); }
     .result-box { background: var(--bg-card-2); border: 1px solid var(--border-gold); border-radius: 12px; padding: 14px; margin-top: 12px; }
     .hidden { display: none; }
@@ -339,12 +310,12 @@
       font-size: 0.9rem;
     }
 
-    .chart-container { position: relative; height: 270px; width: 100%; }
+    .chart-container { position: relative; height: 260px; width: 100%; }
     .delta-up-good { color: var(--green); font-size: 0.8rem; font-weight: 700; }
     .delta-warn { color: var(--amber); font-size: 0.8rem; font-weight: 700; }
 
     .app-dialog {
-      width: min(580px, 94vw);
+      width: min(560px, 94vw);
       background: var(--bg-card);
       color: var(--text-main);
       border: 1px solid var(--border-gold);
@@ -367,7 +338,6 @@
       <div class="brand-group">
         <span class="brand-title">ميزان فت Pro</span>
         <span class="brand-edition">Enterprise</span>
-        <span class="pill is-gold" id="activePlanBadge">الخطة: إعادة تشكيل الجسم</span>
       </div>
 
       <div class="topbar-controls">
@@ -385,10 +355,11 @@
       <button type="button" class="tab-trigger is-active" data-tab="dashboard" role="tab">اليوم</button>
       <button type="button" class="tab-trigger" data-tab="foods" role="tab">الأطعمة</button>
       <button type="button" class="tab-trigger" data-tab="scanner" role="tab">الباركود</button>
-      <button type="button" class="tab-trigger" data-tab="body" role="tab">الجسم والخطط</button>
+      <button type="button" class="tab-trigger" data-tab="body" role="tab">الجسم</button>
       <button type="button" class="tab-trigger" data-tab="history" role="tab">السجل</button>
     </nav>
 
+    <!-- تبويب اليوم -->
     <section id="tab-dashboard" class="view-panel is-active" role="tabpanel">
       <div class="card">
         <div class="card-header">
@@ -401,7 +372,7 @@
             <span class="hero-number" id="consumedCalories">0</span>
             <span class="muted">/ <span id="goalCaloriesText">1850</span> سعرة</span>
           </div>
-          <div class="muted">حرق المشي: <strong id="burnedCaloriesText">0</strong> سعرة • الالتزام الأسبوعي: <strong id="weeklyAdherenceText">0%</strong></div>
+          <div class="muted">حرق المشي: <strong id="burnedCaloriesText">0</strong> سعرة</div>
         </div>
 
         <div class="progress-track">
@@ -474,14 +445,6 @@
 
       <div class="card">
         <div class="card-header">
-          <h2>وجباتي السريعة المتكررة</h2>
-          <span class="muted">إضافة بنقرة واحدة</span>
-        </div>
-        <div class="chips-wrap" id="quickFavoritesBar" style="margin-top:0;"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
           <h2>وجبات اليوم</h2>
           <button type="button" class="btn btn-primary btn-sm" id="jumpFoodsBtn">+ إضافة وجبة</button>
         </div>
@@ -489,6 +452,7 @@
       </div>
     </section>
 
+    <!-- تبويب الأطعمة -->
     <section id="tab-foods" class="view-panel" role="tabpanel">
       <div class="card">
         <div class="card-header">
@@ -527,6 +491,7 @@
       </div>
     </section>
 
+    <!-- تبويب الباركود -->
     <section id="tab-scanner" class="view-panel" role="tabpanel">
       <div class="card">
         <div class="card-header">
@@ -555,66 +520,45 @@
       </div>
     </section>
 
+    <!-- تبويب الجسم -->
     <section id="tab-body" class="view-panel" role="tabpanel">
       <div class="card">
         <div class="card-header">
-          <h2>الخطط والإجراءات الجاهزة</h2>
-          <span class="pill is-ok" id="selectedPlansSummary">خطة واحدة مفعّلة</span>
-        </div>
-        <p class="muted" style="margin-top:0;margin-bottom:12px;">
-          اختر خطة أساسية لتطبيق أهداف السعرات والماكروز والصيام والخطوات والماء تلقائياً، ويمكنك تفعيل إجراءات مساندة إضافية معها.
-        </p>
-        <div class="plans-grid" id="plansContainer"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h2>مؤشرات كشف مكونات الجسم</h2>
+          <h2>مؤشرات الجسم والرسوم البيانية</h2>
           <span class="pill" id="bodyScansPill">0 فحص</span>
         </div>
 
         <div class="kpi-4">
           <div class="kpi-card"><span>الوزن</span><strong id="kpiWeight">-</strong><div id="kpiWeightDelta"></div></div>
+          <div class="kpi-card"><span>الدهون</span><strong id="kpiFat">-</strong><div id="kpiFatDelta"></div></div>
           <div class="kpi-card"><span>العضل SMM</span><strong id="kpiMuscle">-</strong><div id="kpiMuscleDelta"></div></div>
-          <div class="kpi-card"><span>نسبة الدهون PBF</span><strong id="kpiFatPct">-</strong><div id="kpiFatPctDelta"></div></div>
-          <div class="kpi-card"><span>كتلة الدهون BFM</span><strong id="kpiFatMass">-</strong><div id="kpiFatMassDelta"></div></div>
           <div class="kpi-card"><span>الدهون الحشوية</span><strong id="kpiVisceral">-</strong><div id="kpiVisceralDelta"></div></div>
-          <div class="kpi-card"><span>الأيض الأساسي BMR</span><strong id="kpiBmr">-</strong><div id="kpiBmrDelta"></div></div>
-          <div class="kpi-card"><span>ماء الجسم TBW</span><strong id="kpiWaterBody">-</strong><div id="kpiWaterBodyDelta"></div></div>
-          <div class="kpi-card"><span>كتلة بلا دهون FFM</span><strong id="kpiFfm">-</strong><div id="kpiFfmDelta"></div></div>
         </div>
 
-        <div class="insights-banner" id="bodyInsightsBox">
-          أدخل فحصين أو أكثر لظهور تحليل معدل التغير، متوسط الوزن لـ 7 أيام، ومؤشرات جودة المسار.
-        </div>
-
+        <div class="insights-banner" id="bodyInsightsBox">أدخل فحصين أو أكثر لظهور تحليل معدل التغير والمسار.</div>
         <div class="chart-container"><canvas id="bodyChartCanvas"></canvas></div>
       </div>
 
       <div class="card">
-        <div class="card-header"><h2>تسجيل كشف مكونات جسم جديد</h2></div>
+        <div class="card-header"><h2>تسجيل فحص جديد</h2></div>
         <form id="bodyScanForm" class="form-grid">
           <label>التاريخ<input type="date" id="scanDateInput" required /></label>
-          <label>الوزن الكلي (كغم)<input type="number" id="scanWeightInput" step="0.1" min="20" max="300" required /></label>
+          <label>الوزن (كغم)<input type="number" id="scanWeightInput" step="0.1" min="20" max="300" required /></label>
+          <label>نسبة الدهون (%)<input type="number" id="scanFatInput" step="0.1" min="1" max="75" placeholder="اختياري" /></label>
           <label>الكتلة العضلية SMM (كغم)<input type="number" id="scanMuscleInput" step="0.1" min="5" max="150" placeholder="اختياري" /></label>
-          <label>نسبة الدهون PBF (%)<input type="number" id="scanFatPctInput" step="0.1" min="1" max="75" placeholder="اختياري" /></label>
-          <label>كتلة الدهون BFM (كغم)<input type="number" id="scanFatMassInput" step="0.1" min="1" max="180" placeholder="اختياري" /></label>
           <label>الدهون الحشوية (مستوى)<input type="number" id="scanVisceralInput" step="1" min="1" max="60" placeholder="اختياري" /></label>
-          <label>معدل الأيض BMR (سعرة)<input type="number" id="scanBmrInput" step="1" min="600" max="5000" placeholder="اختياري" /></label>
-          <label>ماء الجسم TBW (لتر / كغم)<input type="number" id="scanWaterBodyInput" step="0.1" min="10" max="120" placeholder="اختياري" /></label>
-          <label>الكتلة الخالية من الدهون FFM (كغم)<input type="number" id="scanFfmInput" step="0.1" min="10" max="200" placeholder="اختياري" /></label>
-          <label>محيط الخصر (سم)<input type="number" id="scanWaistInput" step="0.5" min="40" max="200" placeholder="اختياري" /></label>
-          <label class="col-span-2">ملاحظة الفحص<input type="text" id="scanNoteInput" placeholder="مثال: صباحاً بعد الاستيقاظ وقبل الإفطار" /></label>
-          <button type="submit" class="btn btn-primary col-span-2">حفظ كشف الجسم</button>
+          <label>ملاحظة<input type="text" id="scanNoteInput" placeholder="مثال: صباحاً بعد الاستيقاظ" /></label>
+          <button type="submit" class="btn btn-primary col-span-2">حفظ الفحص</button>
         </form>
       </div>
 
       <div class="card">
-        <div class="card-header"><h2>سجل كشوفات الجسم</h2></div>
+        <div class="card-header"><h2>سجل الفحوصات</h2></div>
         <div id="bodyScansList" class="item-list"></div>
       </div>
     </section>
 
+    <!-- تبويب السجل والتصدير -->
     <section id="tab-history" class="view-panel" role="tabpanel">
       <div class="card">
         <div class="card-header"><h2>التصدير والنسخ الاحتياطي</h2></div>
@@ -636,6 +580,7 @@
     </section>
   </div>
 
+  <!-- نافذة الإعدادات والحاسبة والمزامنة السحابية -->
   <dialog id="settingsDialog" class="app-dialog">
     <div class="dialog-inner">
       <div class="card-header">
@@ -703,109 +648,7 @@
   </dialog>
 
   <script>
-    let html5QrCode = null;
-    let cameraRunning = false;
-
-    // تفعيل التبويبات بأولوية قصوى عبر تفويض الأحداث
-    function activateTab(tabName) {
-      if (!tabName) return;
-      document.querySelectorAll('.tab-trigger').forEach((btn) => {
-        btn.classList.toggle('is-active', btn.dataset.tab === tabName);
-      });
-      document.querySelectorAll('.view-panel').forEach((panel) => {
-        panel.classList.toggle('is-active', panel.id === `tab-${tabName}`);
-      });
-
-      if (tabName !== 'scanner' && cameraRunning && html5QrCode) {
-        html5QrCode.stop().catch(() => {}).finally(() => {
-          cameraRunning = false;
-          const startBtn = document.getElementById('startCamBtn');
-          const stopBtn = document.getElementById('stopCamBtn');
-          if (startBtn) startBtn.disabled = false;
-          if (stopBtn) stopBtn.disabled = true;
-        });
-      }
-
-      try {
-        if (tabName === 'body' && typeof renderPlansSection === 'function' && typeof renderBody === 'function') {
-          renderPlansSection();
-          renderBody();
-        }
-        if (tabName === 'history' && typeof renderHistory === 'function') renderHistory();
-        if (tabName === 'foods' && typeof renderFoodsList === 'function') renderFoodsList();
-        if (tabName === 'scanner' && typeof renderCachedBarcodes === 'function') renderCachedBarcodes();
-      } catch (err) {
-        console.error(err);
-      }
-    }
-
-    (function bindTabsImmediately() {
-      const tabsBar = document.querySelector('.tabs-bar');
-      if (tabsBar) {
-        tabsBar.addEventListener('click', (e) => {
-          const trigger = e.target.closest('.tab-trigger');
-          if (trigger && trigger.dataset.tab) {
-            activateTab(trigger.dataset.tab);
-          }
-        });
-      }
-    })();
-
-    const STORAGE_KEY = 'mizan_fit_pro_v2_state';
-
-    const PLANS_CATALOG = [
-      {
-        id: 'recomp',
-        title: 'إعادة تشكيل الجسم (Recomposition)',
-        desc: 'تقليل الدهون تدريجياً مع الحفاظ على الكتلة العضلية SMM ودعمها ببروتين كافٍ.',
-        calFactor: 0.9,
-        proteinPerKg: 1.75,
-        fatPctCal: 0.27,
-        waterMl: 2200,
-        steps: 5500,
-        fastingHours: 16
-      },
-      {
-        id: 'fat_visceral_loss',
-        title: 'إنزال الدهون والدهون الحشوية',
-        desc: 'عجز سعرات محسوب مع صيام متقطع منضبط ورفع خطوات المشي لاستهداف الدهون الحشوية.',
-        calFactor: 0.82,
-        proteinPerKg: 1.65,
-        fatPctCal: 0.25,
-        waterMl: 2400,
-        steps: 6500,
-        fastingHours: 16
-      },
-      {
-        id: 'lean_bulk',
-        title: 'زيادة الكتلة العضلية (Lean Bulk)',
-        desc: 'فائض سعرات طفيف (+8%) ورفع البروتين لدعم بناء الكتلة العضلية بأقل زيادة دهون ممكنة.',
-        calFactor: 1.08,
-        proteinPerKg: 1.85,
-        fatPctCal: 0.28,
-        waterMl: 2200,
-        steps: 5000,
-        fastingHours: 14
-      },
-      {
-        id: 'maintain',
-        title: 'الثبات والصيانة الأيضية',
-        desc: 'تثبيت الوزن ومراقبة المؤشرات عند مستوى الصيانة اليومي بعد مرحلة التنشيف أو البناء.',
-        calFactor: 1.0,
-        proteinPerKg: 1.6,
-        fatPctCal: 0.28,
-        waterMl: 2000,
-        steps: 5000,
-        fastingHours: 16
-      }
-    ];
-
-    const EXTRA_PROCEDURES = [
-      { id: 'hydration_boost', title: 'إجراء الترطيب (2.5 لتر)', waterMl: 2500 },
-      { id: 'steps_boost', title: 'إجراء رفع الخطوات (+1500)', addSteps: 1500 },
-      { id: 'fasting_18_6', title: 'إجراء صيام 18/6', fastingHours: 18 }
-    ];
-
+    const STORAGE_KEY = 'mizan_fit_pro_v1_state';
     const DEFAULT_FOODS_DB = [
       { id: 'toast_brown_1', name: 'توست أسمر', unit: 'شريحة واحدة', category: 'carbs', cal: 75, p: 3, c: 13, f: 1 },
       { id: 'toast_white_1', name: 'توست أبيض', unit: 'شريحة واحدة', category: 'carbs', cal: 80, p: 2.5, c: 14, f: 1.2 },
@@ -842,9 +685,7 @@
     function createInitialState() {
       return {
         updatedAt: Date.now(),
-        activePlanId: 'recomp',
-        extraProcedures: [],
-        goals: { calories: 1850, protein: 140, carbs: 165, fat: 55, water: 2200, steps: 5500, fastingHours: 16 },
+        goals: { calories: 1850, protein: 125, carbs: 175, fat: 62, water: 2000, steps: 5000, fastingHours: 16 },
         profile: { sex: 'male', age: 21, heightCm: 174, weightKg: 85, goalMode: 'recomp' },
         fasting: { active: false, startTime: null },
         days: {},
@@ -857,13 +698,12 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('mizan_fit_pro_v1_state');
+        const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return createInitialState();
         const parsed = JSON.parse(raw);
         return {
           ...createInitialState(),
           ...parsed,
-          extraProcedures: Array.isArray(parsed.extraProcedures) ? parsed.extraProcedures : [],
           goals: { ...createInitialState().goals, ...(parsed.goals || {}) },
           profile: { ...createInitialState().profile, ...(parsed.profile || {}) },
           fasting: { ...createInitialState().fasting, ...(parsed.fasting || {}) },
@@ -881,6 +721,8 @@
     let state = loadState();
     let activeDate = todayISO();
     let bodyChart = null;
+    let html5QrCode = null;
+    let cameraRunning = false;
     let cloudSyncTimer = null;
 
     function ensureDay(dateKey) {
@@ -910,124 +752,37 @@
       };
     }
 
-    function computeTargetsFromPlan(planId, profile) {
-      const plan = PLANS_CATALOG.find((p) => p.id === planId) || PLANS_CATALOG[0];
-      const weight = Number(profile.weightKg) || 85;
-      const height = Number(profile.heightCm) || 174;
-      const age = Number(profile.age) || 21;
-      const sex = profile.sex || 'male';
-
-      const bmr = 10 * weight + 6.25 * height - 5 * age + (sex === 'female' ? -161 : 5);
-      const tdee = Math.round(bmr * 1.38);
-      const calories = Math.max(1350, Math.round(tdee * plan.calFactor));
-      const protein = Math.round(weight * plan.proteinPerKg);
-      const fat = Math.max(45, Math.round((calories * plan.fatPctCal) / 9));
-      const carbs = Math.max(45, Math.round((calories - protein * 4 - fat * 9) / 4));
-
-      let water = plan.waterMl;
-      let steps = plan.steps;
-      let fastingHours = plan.fastingHours;
-
-      if (state.extraProcedures.includes('hydration_boost')) water = Math.max(water, 2500);
-      if (state.extraProcedures.includes('steps_boost')) steps += 1500;
-      if (state.extraProcedures.includes('fasting_18_6')) fastingHours = 18;
-
-      return { calories, protein, carbs, fat, water, steps, fastingHours };
+    function calculateRecommendedTargets({ sex, age, heightCm, weightKg, goalMode }) {
+      const baseBmr = 10 * weightKg + 6.25 * heightCm - 5 * age + (sex === 'female' ? -161 : 5);
+      const tdee = Math.round(baseBmr * 1.38);
+      let calories = tdee;
+      if (goalMode === 'cut') calories = Math.max(1350, Math.round(tdee * 0.82));
+      else if (goalMode === 'recomp') calories = Math.max(1450, Math.round(tdee * 0.9));
+      else if (goalMode === 'lean_bulk') calories = Math.round(tdee * 1.08);
+      const protein = Math.round(weightKg * 1.65);
+      const fat = Math.max(45, Math.round((calories * 0.28) / 9));
+      const carbs = Math.max(50, Math.round((calories - protein * 4 - fat * 9) / 4));
+      return { calories, protein, carbs, fat };
     }
 
-    function applyPlan(planId) {
-      state.activePlanId = planId;
-      state.profile.goalMode = planId === 'fat_visceral_loss' ? 'cut' : planId;
-      state.goals = computeTargetsFromPlan(planId, state.profile);
-      commitState(true);
-      renderAll();
-    }
-
-    function toggleExtraProcedure(procId) {
-      if (state.extraProcedures.includes(procId)) {
-        state.extraProcedures = state.extraProcedures.filter((x) => x !== procId);
-      } else {
-        state.extraProcedures.push(procId);
+    function activateTab(tabName) {
+      document.querySelectorAll('.tab-trigger').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll('.view-panel').forEach((panel) => {
+        panel.classList.toggle('is-active', panel.id === `tab-${tabName}`);
+      });
+      if (tabName !== 'scanner' && cameraRunning && html5QrCode) {
+        html5QrCode.stop().catch(() => {}).finally(() => {
+          cameraRunning = false;
+          document.getElementById('startCamBtn').disabled = false;
+          document.getElementById('stopCamBtn').disabled = true;
+        });
       }
-      state.goals = computeTargetsFromPlan(state.activePlanId, state.profile);
-      commitState(true);
-      renderAll();
-    }
-
-    function renderPlansSection() {
-      const currentPlan = PLANS_CATALOG.find((p) => p.id === state.activePlanId) || PLANS_CATALOG[0];
-      const badge = document.getElementById('activePlanBadge');
-      const summary = document.getElementById('selectedPlansSummary');
-      if (badge) badge.textContent = `الخطة: ${currentPlan.title.split(' (')[0]}`;
-      if (summary) summary.textContent = `${currentPlan.title.split(' (')[0]} + ${state.extraProcedures.length} إجراء إضافي`;
-
-      const container = document.getElementById('plansContainer');
-      if (!container) return;
-      container.innerHTML = '';
-
-      PLANS_CATALOG.forEach((plan) => {
-        const isActive = plan.id === state.activePlanId;
-        const card = document.createElement('div');
-        card.className = `plan-card ${isActive ? 'is-active-plan' : ''}`;
-        card.innerHTML = `
-          <div>
-            <strong>${plan.title}</strong>
-            <p class="muted" style="margin:6px 0 0;">${plan.desc}</p>
-          </div>
-          <button type="button" class="btn ${isActive ? 'btn-primary' : 'btn-secondary'} btn-sm">
-            ${isActive ? 'مفعّلة حالياً ✓' : 'تفعيل الخطة'}
-          </button>
-        `;
-        card.querySelector('button').addEventListener('click', () => applyPlan(plan.id));
-        container.appendChild(card);
-      });
-
-      const extrasBar = document.createElement('div');
-      extrasBar.className = 'chips-wrap';
-      extrasBar.style.gridColumn = '1 / -1';
-      extrasBar.innerHTML = '<span class="muted" style="align-self:center;">إجراءات إضافية:</span>';
-
-      EXTRA_PROCEDURES.forEach((proc) => {
-        const selected = state.extraProcedures.includes(proc.id);
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `chip ${selected ? 'is-selected' : ''}`;
-        btn.textContent = `${selected ? '✓ ' : '+ '}${proc.title}`;
-        btn.addEventListener('click', () => toggleExtraProcedure(proc.id));
-        extrasBar.appendChild(btn);
-      });
-      container.appendChild(extrasBar);
-    }
-
-    function computeWeeklyAdherence() {
-      let metCount = 0;
-      for (let i = 0; i < 7; i++) {
-        const dKey = shiftDateKey(todayISO(), -i);
-        const day = state.days[dKey];
-        if (!day) continue;
-        const cal = (day.meals || []).reduce((s, m) => s + (Number(m.cal) || 0), 0);
-        const okCal = cal > 0 && cal <= state.goals.calories * 1.1;
-        const okWater = (day.waterMl || 0) >= state.goals.water * 0.8;
-        const okSteps = (day.steps || 0) >= state.goals.steps * 0.8;
-        if (okCal || (okWater && okSteps)) metCount++;
-      }
-      return Math.round((metCount / 7) * 100);
-    }
-
-    function renderQuickFavorites() {
-      const bar = document.getElementById('quickFavoritesBar');
-      if (!bar) return;
-      bar.innerHTML = '';
-      const favIds = ['toast_brown_1', 'turkey_slice_1', 'white_cheese_1', 'egg_boiled_1', 'green_tea_cup'];
-      const favs = DEFAULT_FOODS_DB.filter((f) => favIds.includes(f.id));
-      favs.forEach((food) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'chip';
-        btn.textContent = `+ ${food.name} (${food.cal} س)`;
-        btn.addEventListener('click', () => addMealToActiveDate(food, 1));
-        bar.appendChild(btn);
-      });
+      if (tabName === 'body') renderBody();
+      if (tabName === 'history') renderHistory();
+      if (tabName === 'foods') renderFoodsList();
+      if (tabName === 'scanner') renderCachedBarcodes();
     }
 
     function renderDashboard() {
@@ -1050,7 +805,6 @@
       document.getElementById('consumedCalories').textContent = Math.round(totals.cal);
       document.getElementById('goalCaloriesText').textContent = goals.calories;
       document.getElementById('burnedCaloriesText').textContent = burned;
-      document.getElementById('weeklyAdherenceText').textContent = `${computeWeeklyAdherence()}%`;
       document.getElementById('remainingCaloriesPill').textContent =
         remaining >= 0 ? `المتبقي: ${Math.round(remaining)}` : `فائض: ${Math.abs(Math.round(remaining))}`;
 
@@ -1104,7 +858,6 @@
       const phase = document.getElementById('fastingPhaseText');
       const bar = document.getElementById('fastingBar');
       const btn = document.getElementById('toggleFastingBtn');
-      if (!pill || !clock || !phase || !bar || !btn) return;
 
       if (!state.fasting.active || !state.fasting.startTime) {
         pill.textContent = 'غير نشط';
@@ -1145,8 +898,8 @@
     }
 
     function renderFoodsList() {
-      const q = (document.getElementById('foodSearchInput')?.value || '').trim().toLowerCase();
-      const cat = document.getElementById('foodCategorySelect')?.value || 'all';
+      const q = document.getElementById('foodSearchInput').value.trim().toLowerCase();
+      const cat = document.getElementById('foodCategorySelect').value;
       const customTagged = state.customFoods.map((x) => ({ ...x, category: 'custom' }));
       const all = [...customTagged, ...DEFAULT_FOODS_DB].filter((item) => {
         const matchCat = cat === 'all' || item.category === cat;
@@ -1154,10 +907,8 @@
         return matchCat && matchQ;
       });
 
-      const countPill = document.getElementById('foodsCountPill');
-      if (countPill) countPill.textContent = `${all.length} صنف`;
+      document.getElementById('foodsCountPill').textContent = `${all.length} صنف`;
       const container = document.getElementById('foodsList');
-      if (!container) return;
       container.innerHTML = '';
 
       if (!all.length) {
@@ -1189,10 +940,8 @@
 
     function renderCachedBarcodes() {
       const entries = Object.entries(state.barcodeCache || {});
-      const pill = document.getElementById('barcodeCachePill');
-      if (pill) pill.textContent = `${entries.length} ممسوح`;
+      document.getElementById('barcodeCachePill').textContent = `${entries.length} ممسوح`;
       const list = document.getElementById('cachedBarcodesList');
-      if (!list) return;
       list.innerHTML = '';
       if (!entries.length) {
         list.innerHTML = '<p class="empty-state">لم يتم حفظ منتجات باركود بعد.</p>';
@@ -1271,8 +1020,7 @@
 
     function renderBody() {
       const scans = [...state.bodyScans].sort((a, b) => a.date.localeCompare(b.date));
-      const pill = document.getElementById('bodyScansPill');
-      if (pill) pill.textContent = `${scans.length} فحص`;
+      document.getElementById('bodyScansPill').textContent = `${scans.length} فحص`;
 
       const latest = scans[scans.length - 1];
       const prev = scans[scans.length - 2];
@@ -1280,7 +1028,6 @@
       const setKpi = (valId, deltaId, curr, previous, unit, goodWhenLower = true) => {
         const valEl = document.getElementById(valId);
         const dEl = document.getElementById(deltaId);
-        if (!valEl || !dEl) return;
         if (curr === undefined || curr === null || curr === '') {
           valEl.textContent = '-';
           dEl.textContent = '';
@@ -1303,70 +1050,45 @@
       };
 
       setKpi('kpiWeight', 'kpiWeightDelta', latest?.weight, prev?.weight, ' كغم', true);
+      setKpi('kpiFat', 'kpiFatDelta', latest?.fat, prev?.fat, '%', true);
       setKpi('kpiMuscle', 'kpiMuscleDelta', latest?.muscle, prev?.muscle, ' كغم', false);
-      setKpi('kpiFatPct', 'kpiFatPctDelta', latest?.fatPct, prev?.fatPct, '%', true);
-      setKpi('kpiFatMass', 'kpiFatMassDelta', latest?.fatMass, prev?.fatMass, ' كغم', true);
       setKpi('kpiVisceral', 'kpiVisceralDelta', latest?.visceral, prev?.visceral, '', true);
-      setKpi('kpiBmr', 'kpiBmrDelta', latest?.bmr, prev?.bmr, ' س', false);
-      setKpi('kpiWaterBody', 'kpiWaterBodyDelta', latest?.waterBody, prev?.waterBody, ' ل', false);
-      setKpi('kpiFfm', 'kpiFfmDelta', latest?.ffm, prev?.ffm, ' كغم', false);
 
       const insightBox = document.getElementById('bodyInsightsBox');
-      if (insightBox) {
-        if (scans.length >= 1) {
-          const last7 = scans.slice(-7);
-          const avg7 = Math.round((last7.reduce((s, x) => s + Number(x.weight || 0), 0) / last7.length) * 10) / 10;
-          const first = scans[0];
-          const wDiff = Math.round((latest.weight - first.weight) * 10) / 10;
-          insightBox.textContent =
-            `متوسط الوزن (${last7.length} فحوصات أخيرة): ${avg7} كغم • ` +
-            `إجمالي تغير الوزن منذ ${first.date}: ${wDiff > 0 ? '+' : ''}${wDiff} كغم.`;
-        } else {
-          insightBox.textContent = 'أدخل فحصين أو أكثر لظهور تحليل معدل التغير، متوسط الوزن لـ 7 أيام، ومؤشرات جودة المسار.';
-        }
+      if (scans.length >= 2) {
+        const first = scans[0];
+        const wDiff = Math.round((latest.weight - first.weight) * 10) / 10;
+        insightBox.textContent = `إجمالي التغير في الوزن منذ أول فحص (${first.date}): ${wDiff > 0 ? '+' : ''}${wDiff} كغم عبر ${scans.length} فحوصات.`;
+      } else {
+        insightBox.textContent = 'أدخل فحصين أو أكثر لظهور تحليل معدل التغير والمسار.';
       }
 
       const listEl = document.getElementById('bodyScansList');
-      if (listEl) {
-        listEl.innerHTML = '';
-        if (!scans.length) {
-          listEl.innerHTML = '<p class="empty-state">لا توجد كشوفات جسم مسجلة بعد.</p>';
-        } else {
-          [...scans].reverse().forEach((sc) => {
-            const details = [
-              sc.muscle != null ? `عضل SMM ${sc.muscle} كغم` : null,
-              sc.fatPct != null ? `دهون PBF ${sc.fatPct}%` : null,
-              sc.fatMass != null ? `كتلة دهون BFM ${sc.fatMass} كغم` : null,
-              sc.visceral != null ? `حشوية ${sc.visceral}` : null,
-              sc.bmr != null ? `BMR ${sc.bmr}` : null,
-              sc.waterBody != null ? `ماء TBW ${sc.waterBody}ل` : null,
-              sc.ffm != null ? `FFM ${sc.ffm} كغم` : null,
-              sc.waist != null ? `خصر ${sc.waist} سم` : null,
-              sc.note || null
-            ].filter(Boolean).join(' • ');
-
-            const row = document.createElement('div');
-            row.className = 'item-card';
-            row.innerHTML = `
-              <div>
-                <strong>${sc.date} — ${sc.weight} كغم</strong>
-                <small class="muted">${details || 'فحص وزن أساسي'}</small>
-              </div>
-              <button type="button" class="btn btn-secondary btn-sm is-danger">حذف</button>
-            `;
-            row.querySelector('button').addEventListener('click', () => {
-              state.bodyScans = state.bodyScans.filter((x) => x.id !== sc.id);
-              commitState(true);
-              renderBody();
-            });
-            listEl.appendChild(row);
+      listEl.innerHTML = '';
+      if (!scans.length) {
+        listEl.innerHTML = '<p class="empty-state">لا توجد فحوصات جسم مسجلة بعد.</p>';
+      } else {
+        [...scans].reverse().forEach((sc) => {
+          const row = document.createElement('div');
+          row.className = 'item-card';
+          row.innerHTML = `
+            <div>
+              <strong>${sc.date} — ${sc.weight} كغم</strong>
+              <small class="muted">${sc.fat ? `دهون ${sc.fat}%` : ''} ${sc.muscle ? `• عضل ${sc.muscle} كغم` : ''} ${sc.visceral ? `• حشوية ${sc.visceral}` : ''} ${sc.note ? `• ${sc.note}` : ''}</small>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm is-danger">حذف</button>
+          `;
+          row.querySelector('button').addEventListener('click', () => {
+            state.bodyScans = state.bodyScans.filter((x) => x.id !== sc.id);
+            commitState(true);
+            renderBody();
           });
-        }
+          listEl.appendChild(row);
+        });
       }
 
-      const canvas = document.getElementById('bodyChartCanvas');
-      if (window.Chart && canvas) {
-        const ctx = canvas.getContext('2d');
+      if (window.Chart) {
+        const ctx = document.getElementById('bodyChartCanvas').getContext('2d');
         if (bodyChart) bodyChart.destroy();
         bodyChart = new window.Chart(ctx, {
           type: 'line',
@@ -1377,20 +1099,14 @@
                 label: 'الوزن (كغم)',
                 data: scans.map((s) => s.weight),
                 borderColor: '#eab308',
-                backgroundColor: 'rgba(234, 179, 8, 0.14)',
+                backgroundColor: 'rgba(234, 179, 8, 0.15)',
                 tension: 0.3,
                 fill: true
               },
               {
                 label: 'العضل SMM (كغم)',
-                data: scans.map((s) => s.muscle ?? null),
+                data: scans.map((s) => s.muscle || null),
                 borderColor: '#22c55e',
-                tension: 0.3
-              },
-              {
-                label: 'كتلة الدهون BFM (كغم)',
-                data: scans.map((s) => s.fatMass ?? null),
-                borderColor: '#f59e0b',
                 tension: 0.3
               }
             ]
@@ -1411,7 +1127,6 @@
     function renderHistory() {
       const keys = Object.keys(state.days).sort((a, b) => b.localeCompare(a));
       const list = document.getElementById('historyList');
-      if (!list) return;
       list.innerHTML = '';
       if (!keys.length) {
         list.innerHTML = '<p class="empty-state">لا يوجد سجل أيام محفوظ بعد.</p>';
@@ -1437,20 +1152,6 @@
         });
         list.appendChild(row);
       });
-    }
-
-    function renderAll() {
-      const safeRun = (fn) => {
-        try { fn(); } catch (err) { console.error(err); }
-      };
-      safeRun(renderPlansSection);
-      safeRun(renderQuickFavorites);
-      safeRun(renderDashboard);
-      safeRun(renderFasting);
-      safeRun(renderFoodsList);
-      safeRun(renderCachedBarcodes);
-      safeRun(renderBody);
-      safeRun(renderHistory);
     }
 
     function populateSettingsInputs() {
@@ -1520,7 +1221,12 @@
           state = { ...createInitialState(), ...remote, cloud: savedCloud };
           commitState(false);
           populateSettingsInputs();
-          renderAll();
+          renderDashboard();
+          renderFasting();
+          renderFoodsList();
+          renderCachedBarcodes();
+          renderBody();
+          renderHistory();
         }
         badge.textContent = 'متصل بالسحابة';
         badge.classList.add('is-ok');
@@ -1531,6 +1237,11 @@
         if (!silent) alert(`تعذر السحب: ${err.message}`);
       }
     }
+
+    // ربط الأحداث
+    document.querySelectorAll('.tab-trigger').forEach((btn) => {
+      btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+    });
 
     document.getElementById('currentDateInput').value = activeDate;
     document.getElementById('scanDateInput').value = activeDate;
@@ -1569,4 +1280,244 @@
       });
     });
 
-    document.
+    document.getElementById('setStepsBtn').addEventListener('click', () => {
+      const day = ensureDay(activeDate);
+      const val = prompt('أدخل إجمالي الخطوات لليوم:', String(day.steps || 0));
+      if (val === null) return;
+      const num = Number(val);
+      if (!Number.isNaN(num) && num >= 0) {
+        day.steps = Math.round(num);
+        commitState(true);
+        renderDashboard();
+      }
+    });
+
+    document.getElementById('toggleFastingBtn').addEventListener('click', () => {
+      if (!state.fasting.active) {
+        state.fasting = { active: true, startTime: Date.now() };
+      } else {
+        state.fasting = { active: false, startTime: null };
+      }
+      commitState(true);
+      renderFasting();
+    });
+
+    document.getElementById('editFastingBtn').addEventListener('click', () => {
+      const currentStart = state.fasting.startTime ? new Date(state.fasting.startTime) : new Date();
+      const hh = String(currentStart.getHours()).padStart(2, '0');
+      const mm = String(currentStart.getMinutes()).padStart(2, '0');
+      const input = prompt('أدخل ساعة بدء الصيام (HH:MM):', `${hh}:${mm}`);
+      if (!input || !/^\d{1,2}:\d{2}$/.test(input.trim())) return;
+      const [h, m] = input.trim().split(':').map(Number);
+      const dt = new Date();
+      dt.setHours(h, m, 0, 0);
+      if (dt.getTime() > Date.now()) dt.setDate(dt.getDate() - 1);
+      state.fasting = { active: true, startTime: dt.getTime() };
+      commitState(true);
+      renderFasting();
+    });
+
+    document.getElementById('jumpFoodsBtn').addEventListener('click', () => activateTab('foods'));
+    document.getElementById('foodSearchInput').addEventListener('input', renderFoodsList);
+    document.getElementById('foodCategorySelect').addEventListener('change', renderFoodsList);
+
+    document.getElementById('customFoodForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const food = {
+        id: `cf_${Date.now()}`,
+        name: document.getElementById('cfName').value.trim(),
+        unit: document.getElementById('cfUnit').value.trim() || 'حصة واحدة',
+        cal: Number(document.getElementById('cfCal').value) || 0,
+        p: Number(document.getElementById('cfP').value) || 0,
+        c: Number(document.getElementById('cfC').value) || 0,
+        f: Number(document.getElementById('cfF').value) || 0
+      };
+      state.customFoods.unshift(food);
+      addMealToActiveDate(food, 1);
+      e.target.reset();
+      document.getElementById('cfUnit').value = 'حصة واحدة';
+      renderFoodsList();
+      activateTab('dashboard');
+    });
+
+    document.getElementById('lookupBarcodeBtn').addEventListener('click', () => {
+      lookupBarcode(document.getElementById('barcodeManualInput').value);
+    });
+
+    document.getElementById('startCamBtn').addEventListener('click', async () => {
+      if (!window.Html5Qrcode || cameraRunning) return;
+      html5QrCode = html5QrCode || new window.Html5Qrcode('qrReader');
+      try {
+        await html5QrCode.start(
+          { facingMode: 'environment' },
+          { fps: 10, qrbox: { width: 240, height: 150 } },
+          (decodedText) => {
+            document.getElementById('barcodeManualInput').value = decodedText;
+            lookupBarcode(decodedText);
+          }
+        );
+        cameraRunning = true;
+        document.getElementById('startCamBtn').disabled = true;
+        document.getElementById('stopCamBtn').disabled = false;
+      } catch {
+        alert('تعذر تشغيل الكاميرا، يمكنك إدخال الباركود يدوياً.');
+      }
+    });
+
+    document.getElementById('stopCamBtn').addEventListener('click', async () => {
+      if (!html5QrCode || !cameraRunning) return;
+      await html5QrCode.stop().catch(() => {});
+      cameraRunning = false;
+      document.getElementById('startCamBtn').disabled = false;
+      document.getElementById('stopCamBtn').disabled = true;
+    });
+
+    document.getElementById('bodyScanForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.bodyScans.push({
+        id: `bs_${Date.now()}`,
+        date: document.getElementById('scanDateInput').value || todayISO(),
+        weight: Number(document.getElementById('scanWeightInput').value),
+        fat: document.getElementById('scanFatInput').value ? Number(document.getElementById('scanFatInput').value) : null,
+        muscle: document.getElementById('scanMuscleInput').value ? Number(document.getElementById('scanMuscleInput').value) : null,
+        visceral: document.getElementById('scanVisceralInput').value ? Number(document.getElementById('scanVisceralInput').value) : null,
+        note: document.getElementById('scanNoteInput').value.trim()
+      });
+      commitState(true);
+      e.target.reset();
+      document.getElementById('scanDateInput').value = activeDate;
+      renderBody();
+    });
+
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const rows = [['التاريخ', 'السعرات', 'البروتين (غ)', 'الكارب (غ)', 'الدهون (غ)', 'الماء (مل)', 'الخطوات']];
+      Object.keys(state.days).sort().forEach((d) => {
+        const day = state.days[d];
+        const m = (day.meals || []).reduce((a, x) => ({
+          cal: a.cal + (Number(x.cal) || 0),
+          p: a.p + (Number(x.p) || 0),
+          c: a.c + (Number(x.c) || 0),
+          f: a.f + (Number(x.f) || 0)
+        }), { cal: 0, p: 0, c: 0, f: 0 });
+        rows.push([d, Math.round(m.cal), m.p, m.c, m.f, day.waterMl || 0, day.steps || 0]);
+      });
+      const csv = rows.map((r) => r.join(',')).join('\n');
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `mizan-fit-report-${todayISO()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('printReportBtn').addEventListener('click', () => window.print());
+
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `mizan-fit-backup-${todayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('importJsonInput').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(String(reader.result));
+          state = { ...createInitialState(), ...imported };
+          commitState(true);
+          populateSettingsInputs();
+          renderDashboard();
+          renderFasting();
+          renderFoodsList();
+          renderCachedBarcodes();
+          renderBody();
+          renderHistory();
+          alert('تم استيراد النسخة الاحتياطية بنجاح.');
+        } catch {
+          alert('ملف JSON غير صالح.');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    const settingsDialog = document.getElementById('settingsDialog');
+    document.getElementById('openSettingsBtn').addEventListener('click', () => {
+      populateSettingsInputs();
+      settingsDialog.showModal();
+    });
+    document.getElementById('closeSettingsBtn').addEventListener('click', () => settingsDialog.close());
+
+    document.getElementById('calculatorForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const profile = {
+        sex: document.getElementById('calcSex').value,
+        age: Number(document.getElementById('calcAge').value),
+        heightCm: Number(document.getElementById('calcHeight').value),
+        weightKg: Number(document.getElementById('calcWeight').value),
+        goalMode: document.getElementById('calcGoalMode').value
+      };
+      const targets = calculateRecommendedTargets(profile);
+      document.getElementById('goalCalInput').value = targets.calories;
+      document.getElementById('goalPInput').value = targets.protein;
+      document.getElementById('goalCInput').value = targets.carbs;
+      document.getElementById('goalFInput').value = targets.fat;
+      state.profile = profile;
+      commitState(false);
+      alert(`تم الاحتساب: ${targets.calories} سعرة | بروتين ${targets.protein}غ | كارب ${targets.carbs}غ | دهون ${targets.fat}غ. اضغط "حفظ الأهداف" لاعتمادها.`);
+    });
+
+    document.getElementById('goalsForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.goals = {
+        calories: Number(document.getElementById('goalCalInput').value),
+        protein: Number(document.getElementById('goalPInput').value),
+        carbs: Number(document.getElementById('goalCInput').value),
+        fat: Number(document.getElementById('goalFInput').value),
+        water: Number(document.getElementById('goalWaterInput').value),
+        steps: Number(document.getElementById('goalStepsInput').value),
+        fastingHours: Number(document.getElementById('goalFastingInput').value)
+      };
+      commitState(true);
+      renderDashboard();
+      renderFasting();
+      settingsDialog.close();
+    });
+
+    document.getElementById('saveCloudBtn').addEventListener('click', () => {
+      const uid = document.getElementById('cloudUserIdInput').value.trim();
+      const cfg = document.getElementById('cloudConfigInput').value.trim();
+      try {
+        if (cfg) JSON.parse(cfg);
+      } catch {
+        alert('صيغة Firebase Config JSON غير صحيحة.');
+        return;
+      }
+      state.cloud = { userId: uid, configJson: cfg };
+      commitState(false);
+      alert('تم حفظ إعدادات السحابة.');
+    });
+
+    document.getElementById('pushCloudBtn').addEventListener('click', () => pushCloud(false));
+    document.getElementById('pullCloudBtn').addEventListener('click', () => pullCloud(false));
+
+    setInterval(renderFasting, 1000);
+    renderDashboard();
+    renderFasting();
+    renderFoodsList();
+    renderCachedBarcodes();
+    renderBody();
+    renderHistory();
+
+    if (state.cloud?.userId && state.cloud?.configJson) {
+      pullCloud(true).catch(() => {});
+    }
+  </script>
+</body>
+</html>
